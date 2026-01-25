@@ -37,7 +37,7 @@ def test_build_image_client_maas():
 def test_extract_recipe():
     mock_client = MagicMock(spec=AzureOpenAI)
     mock_response = MagicMock()
-    mock_recipe = Recipe(dish_name="Test", ingredients=[], cooking_steps=[], preparation_time="10m")
+    mock_recipe = Recipe(dish_name="Test", ingredients=[{"name": "ing1"}], cooking_steps=[], preparation_time="10m")
     mock_response.choices[0].message.parsed = mock_recipe
     mock_client.beta.chat.completions.parse.return_value = mock_response
     
@@ -77,7 +77,7 @@ def test_generate_illustration_success(tmp_path):
     mock_response.data[0].b64_json = base64.b64encode(b"fake image response").decode("utf-8")
     mock_client.images.generate.return_value = mock_response
     
-    recipe = Recipe(dish_name="Test", ingredients=["ing1"], cooking_steps=[], preparation_time="10m")
+    recipe = Recipe(dish_name="Test", ingredients=[{"name": "ing1"}], cooking_steps=[], preparation_time="10m")
     output_path = tmp_path / "output.png"
     
     with patch("cookbook.ai._encode_image", return_value="encoded"):
@@ -99,7 +99,7 @@ def test_generate_illustration_retry_on_block(tmp_path):
         mock_response
     ]
     
-    recipe = Recipe(dish_name="Test", ingredients=["ing1"], cooking_steps=[], preparation_time="10m")
+    recipe = Recipe(dish_name="Test", ingredients=[{"name": "ing1"}], cooking_steps=[], preparation_time="10m")
     output_path = tmp_path / "output_retry.png"
     
     with patch("cookbook.ai._encode_image", return_value="encoded"):
@@ -123,7 +123,7 @@ def test_generate_illustration_double_retry_on_block(tmp_path):
         mock_response
     ]
     
-    recipe = Recipe(dish_name="Test", ingredients=["ing1"], cooking_steps=[], preparation_time="10m")
+    recipe = Recipe(dish_name="Test", ingredients=[{"name": "ing1"}], cooking_steps=[], preparation_time="10m")
     output_path = tmp_path / "output_double_retry.png"
     
     with patch("cookbook.ai._encode_image", return_value="encoded"):
@@ -137,7 +137,7 @@ def test_generate_illustration_unhandled_error(tmp_path):
     mock_client = MagicMock()
     mock_client.images.generate.side_effect = Exception("Unhandled")
     
-    recipe = Recipe(dish_name="Test", ingredients=["ing1"], cooking_steps=[], preparation_time="10m")
+    recipe = Recipe(dish_name="Test", ingredients=[{"name": "ing1"}], cooking_steps=[], preparation_time="10m")
     output_path = tmp_path / "output_error.png"
     
     with patch("cookbook.ai._encode_image", return_value="encoded"):
@@ -149,7 +149,7 @@ def test_generate_illustration_unhandled_bad_request(tmp_path):
     # BadRequestError without "blocklist" or "content" in the message
     mock_client.images.generate.side_effect = openai.BadRequestError("Something else", response=MagicMock(), body={})
     
-    recipe = Recipe(dish_name="Test", ingredients=["ing1"], cooking_steps=[], preparation_time="10m")
+    recipe = Recipe(dish_name="Test", ingredients=[{"name": "ing1"}], cooking_steps=[], preparation_time="10m")
     output_path = tmp_path / "output_bad_request.png"
     
     with patch("cookbook.ai._encode_image", return_value="encoded"):

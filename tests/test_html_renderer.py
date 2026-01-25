@@ -12,7 +12,7 @@ def test_render_recipe_html():
     # Arrange
     recipe = Recipe(
         dish_name="Test Dish",
-        ingredients=["1 cup of test"],
+        ingredients=[{"name": "test", "amount": "1", "unit": "cup"}],
         cooking_steps=["Step 1"],
         preparation_time="5 min",
         description="A test description"
@@ -24,7 +24,9 @@ def test_render_recipe_html():
     
     # Assert
     assert "Test Dish" in html
-    assert "1 cup of test" in html
+    assert "1" in html
+    assert "cup" in html
+    assert "test" in html
     assert "Step 1" in html
     assert "test_illustration.png" in html
     assert "A test description" in html

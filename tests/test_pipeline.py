@@ -99,7 +99,7 @@ def test_run_pipeline_success(mock_config: AppConfig) -> None:
 
         mock_recipe = Recipe(
             dish_name="Test Dish",
-            ingredients=["ing1"],
+            ingredients=[{"name": "ing1"}],
             cooking_steps=["step1"],
             preparation_time="10 mins",
         )

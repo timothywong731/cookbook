@@ -7,7 +7,7 @@ def test_recipe_model_accepts_required_fields() -> None:
     # Arrange
     required_data = {
         "dish_name": "Noodle Soup",
-        "ingredients": ["noodles", "broth"],
+        "ingredients": [{"name": "noodles"}, {"name": "broth"}],
         "cooking_steps": ["Boil", "Serve"],
         "preparation_time": "15 minutes",
         "tips": ["Add herbs"],

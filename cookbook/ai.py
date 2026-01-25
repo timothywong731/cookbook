@@ -15,8 +15,8 @@ logger = logging.getLogger(__name__)
 
 SYSTEM_RECIPE_PROMPT = (
     "You extract recipes from images and respond with JSON that matches the schema. "
-    "Fill in as many fields as possible including 'description', 'servings', 'preparation_time', 'cooking_time' and 'tips'. "
-    "If a value is not explicitly in the text, you can infer it if it's obvious (e.g. servings based on quantities), "
+    "Fill in as many fields as possible including 'description', 'servings', 'preparation_time', 'cooking_time', 'cuisine', 'difficulty' and 'tips'. "
+    "If a value is not explicitly in the text, you can infer it if it's obvious (e.g. servings based on quantities, difficulty based on steps), "
     "or provide an appropriate estimate. Write the 'description' as a short, appetizing subtitle. "
     "Do not include any commentary."
 )
@@ -216,7 +216,7 @@ def generate_illustration(
     """
 
     # Build an enriched prompt that describes the dish visually using its ingredients.
-    visual_context = ", ".join(recipe.ingredients[:7])
+    visual_context = ", ".join([i.name for i in recipe.ingredients[:7]])
     
     prompt = (
         f"<dish>{recipe.dish_name}</dish>\n"
