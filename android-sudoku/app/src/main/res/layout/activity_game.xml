@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/background">
+
+    <!-- Top bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="12dp">
+
+        <ImageButton
+            android:id="@+id/btnBack"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="@android:drawable/ic_menu_close_clear_cancel"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Back" />
+
+        <TextView
+            android:id="@+id/tvDifficulty"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="@color/primary" />
+
+        <TextView
+            android:id="@+id/tvTimer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="00:00"
+            android:textSize="18sp"
+            android:fontFamily="monospace"
+            android:textColor="@color/on_surface" />
+
+    </LinearLayout>
+
+    <!-- Hints counter -->
+    <TextView
+        android:id="@+id/tvHints"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="Hints: 5"
+        android:textSize="14sp"
+        android:textColor="@color/on_surface_variant"
+        android:paddingBottom="4dp" />
+
+    <!-- Sudoku board -->
+    <com.sudoku.game.ui.SudokuBoardView
+        android:id="@+id/sudokuBoard"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_margin="8dp" />
+
+    <!-- Action buttons row -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="8dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnErase"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="4dp"
+            android:text="Erase"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnNote"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:layout_marginHorizontal="4dp"
+            android:text="Notes"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnHint"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:layout_marginStart="4dp"
+            android:text="Hint"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
+
+    </LinearLayout>
+
+    <!-- Number pad -->
+    <GridLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:columnCount="9"
+        android:paddingHorizontal="4dp"
+        android:paddingBottom="16dp">
+
+        <Button
+            android:id="@+id/btn1"
+            style="@style/NumberPadButton"
+            android:text="1" />
+        <Button
+            android:id="@+id/btn2"
+            style="@style/NumberPadButton"
+            android:text="2" />
+        <Button
+            android:id="@+id/btn3"
+            style="@style/NumberPadButton"
+            android:text="3" />
+        <Button
+            android:id="@+id/btn4"
+            style="@style/NumberPadButton"
+            android:text="4" />
+        <Button
+            android:id="@+id/btn5"
+            style="@style/NumberPadButton"
+            android:text="5" />
+        <Button
+            android:id="@+id/btn6"
+            style="@style/NumberPadButton"
+            android:text="6" />
+        <Button
+            android:id="@+id/btn7"
+            style="@style/NumberPadButton"
+            android:text="7" />
+        <Button
+            android:id="@+id/btn8"
+            style="@style/NumberPadButton"
+            android:text="8" />
+        <Button
+            android:id="@+id/btn9"
+            style="@style/NumberPadButton"
+            android:text="9" />
+
+    </GridLayout>
+
+</LinearLayout>
